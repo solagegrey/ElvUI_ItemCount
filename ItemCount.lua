@@ -1,4 +1,4 @@
-local Version = "2.1.05"
+local Version = "2.2"
 local AllowDebug = false
 
 --[[
@@ -6,12 +6,11 @@ local AllowDebug = false
 			ElvUI ItemCount
 				Solage of Greymane
 
-			v2.1.05
+			v2.2
 
-					To Do:
+			To Do:
+			* correct floating combat text issue
 
-1x ElvUI_ItemCount/ItemCount.lua:103: attempt to call global 'GetAddOnMetadata' (a nil value)
-[string "@ElvUI_ItemCount/ItemCount.lua"]:103: in main chunk
 					
 
 ]]--
@@ -244,7 +243,8 @@ local function Refresh(cObj, pAlert)
 		pAlert = false
 	end
 
-	NewQuantity = GetItemCount(cObj.item)
+	-- 12.1.7 API changes: use object C_Item explicitly
+	NewQuantity = C_Item.GetItemCount(cObj.item)
 	DeltaQ = NewQuantity - cObj.QoH
 	if DeltaQ == 0 then return end
 	debugSay("DeltaQ: " .. DeltaQ .. "; NewQuantity: " .. NewQuantity)
@@ -709,9 +709,14 @@ function IC:OnInitialize()
 
 	RefreshCounts(false)
 
-	ctLoaded, ctFinished = IsAddOnLoaded("Blizzard_CombatText")
-	if not ctLoaded then
-		UIParentLoadAddOn("Blizzard_CombatText")
+	-- some error detection and updating for 12.1.7 API
+	if (C_AddOns.DoesAddOnExist("Blizzard_CombatText") == true then
+		if type(C_AddOns.IsAddonLoaded) == "function" then
+			ctLoaded, ctFinished = C_AddOns.IsAddOnLoaded("Blizzard_CombatText")
+			if not ctLoaded then
+				UIParentLoadAddOn("Blizzard_CombatText")
+			end
+		end
 	end
 
 end
