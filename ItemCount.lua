@@ -1,4 +1,4 @@
-local Version = "2.2"
+local Version = "2.2.01"
 local AllowDebug = false
 
 --[[
@@ -6,7 +6,7 @@ local AllowDebug = false
 			ElvUI ItemCount
 				Solage of Greymane
 
-			v2.2
+			v2.2.01
 
 			To Do:
 			* correct floating combat text issue
@@ -246,7 +246,7 @@ local function Refresh(cObj, pAlert)
 	-- 12.1.7 API changes: use object C_Item explicitly
 	NewQuantity = C_Item.GetItemCount(cObj.item)
 	DeltaQ = NewQuantity - cObj.QoH
-	if DeltaQ == 0 then return end
+	if DeltaQ == nil or DeltaQ == 0 then return end
 	debugSay("DeltaQ: " .. DeltaQ .. "; NewQuantity: " .. NewQuantity)
 
 	if cObj.Goal > NewQuantity then
@@ -710,7 +710,7 @@ function IC:OnInitialize()
 	RefreshCounts(false)
 
 	-- some error detection and updating for 12.1.7 API
-	if (C_AddOns.DoesAddOnExist("Blizzard_CombatText") == true then
+	if (C_AddOns.DoesAddOnExist("Blizzard_CombatText") == true) then
 		if type(C_AddOns.IsAddonLoaded) == "function" then
 			ctLoaded, ctFinished = C_AddOns.IsAddOnLoaded("Blizzard_CombatText")
 			if not ctLoaded then

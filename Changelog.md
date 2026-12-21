@@ -1,3 +1,9 @@
+### v2.2.01 21 Dec 2026
+
+* Updated for newer API in 12.01, with explicit object references
+* Refreshed Ace3 libraries
+To-Do: combat text notification may still not be functional
+
 ### v2.1.05 27 Aug 2024
 
 * temporary bug fix - GetAddOnMetadata is broken elsewhere
